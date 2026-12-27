@@ -6,17 +6,15 @@ print('======== ATM ========')
 pin = 1234
 authenticate_user(pin)
 
-# ###
-# while attempts:
-#     if user_pin == pin:
-#         print("PIN VERIFIED!")
-#         print("Access Granted...")
-#         give_access = True
-#     else:
-#         print("Incorrect Pin")
-#         print(f"Attempts left:{attempts-1}")
-#         attempts = attempts-1
+print(
+'''
+1. Check Balance:
+2. Deposit Money:
+3. Withdraw Money:
+4. Change PIN:
+5. Transaction History:
+6. Exit:
+'''
+)
 
-# if attempts == 0:
-#     print("Access Denied...")
-#     print("Exiting")
+choice = int(input("Enter choice:"))
