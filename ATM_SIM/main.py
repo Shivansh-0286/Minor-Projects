@@ -32,12 +32,9 @@ while state:
         money = int(input("Enter amout to withdraw:"))
         account.withdraw(money)
     elif choice == 4:
-        old_pin = int(input("Enter current pin:"))
-        if old_pin == pin:
-            new_pin = int(input("Enter new pin:"))
-            if(new_pin == int(input("Confirm new pin:"))):
-                pin = new_pin
-                print("PIN Updated Successfully.")
-        else:
-            print("Incorrect PIN")
-            print
+        account.change_pin(pin)
+    elif choice == 5:
+        print("...")
+    elif choice == 6:
+        print("Exiting...")
+        state = False
