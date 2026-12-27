@@ -1,9 +1,9 @@
-from Packages import auth, account
+from Packages import auth, account, acc_pin
 
 print('======== ATM ========')
 
 ## AUTHENTICATION
-pin = 1234
+pin= 1234
 auth.authenticate_user(pin)
 
 print(
@@ -32,7 +32,7 @@ while state:
         money = int(input("Enter amout to withdraw:"))
         account.withdraw(money)
     elif choice == 4:
-        account.change_pin(pin)
+        acc_pin.change_pin(pin)
     elif choice == 5:
         print("...")
     elif choice == 6:
