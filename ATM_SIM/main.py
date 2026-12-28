@@ -3,9 +3,10 @@ from Packages import auth, account, acc_pin, transactions, checks
 print('======== ATM ========')
 
 ## AUTHENTICATION
-pin= 1234
+pin = 1234
 auth.authenticate_user(pin)
 
+#new file for these options
 print(
 '''
 1. Check Balance:
@@ -22,28 +23,29 @@ while state:
     print()
  
     choice = input("Enter choice:")
-    if checks.check_choice(choice):
-            choice = int(choice)
-
-            if choice == 1:
-                account.balance()
-
-            elif choice == 2:
-                amount = input("Enter amount to deposit:")
-                if checks.check_amount(amount):
-                    account.deposit(amount)
-            
-            elif choice == 3:
-                amount = input("Enter amount to withdraw:")
-                if checks.check_amount(amount):
-                    account.withdraw(amount)
-            
-            elif choice == 4:
-                acc_pin.change_pin(pin)
-            
-            elif choice == 5:
-                transactions.show_trans_history()
-            
-            elif choice == 6:
-                print("Exiting...")
-                state = False
+    choice = checks.check_choice(choice)
+    
+    if choice is not None:
+        if choice == 1:
+            account.balance()
+        elif choice == 2:
+            amount = input("Enter amount to deposit:")
+            amount = checks.check_amount(amount)
+            if amount is not None:
+                account.deposit(amount)
+        
+        elif choice == 3:
+            amount = input("Enter amount to withdraw:")
+            amount = checks.check_amount(amount)
+            if amount is not None:
+                account.withdraw(amount)
+        
+        elif choice == 4:
+            acc_pin.change_pin(pin)
+        
+        elif choice == 5:
+            transactions.show_trans_history()
+        
+        elif choice == 6:
+            print("Exiting...")
+            state = False
