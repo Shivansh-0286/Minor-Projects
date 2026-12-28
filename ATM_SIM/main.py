@@ -34,12 +34,12 @@ while state:
             account.balance()
 
         elif choice == 2:
-            amount = int(input("Enter amout to deposit:"))
+            amount = float(input("Enter amout to deposit:"))
             if checks.check_amount(amount):
                 account.deposit(amount)
         
         elif choice == 3:
-            amount = int(input("Enter amout to withdraw:"))
+            amount = float(input("Enter amout to withdraw:"))
             if checks.check_amount(amount):
                 account.withdraw(amount)
         
