@@ -23,7 +23,7 @@ while state:
     print()
  
     choice = input("Enter choice:")
-    choice = checks.check_choice(choice)
+    choice = checks.check_input("choice", choice)
     
     if choice is not None:
         if choice == 1:
