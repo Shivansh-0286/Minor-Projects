@@ -1,4 +1,4 @@
-from Packages import auth, account, acc_pin
+from Packages import auth, account, acc_pin, transactions
 
 print('======== ATM ========')
 
@@ -34,7 +34,7 @@ while state:
     elif choice == 4:
         acc_pin.change_pin(pin)
     elif choice == 5:
-        print("...")
+        transactions.show_trans_history()
     elif choice == 6:
         print("Exiting...")
         state = False
