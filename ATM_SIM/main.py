@@ -27,10 +27,12 @@ while state:
         account.balance()
     elif choice == 2:
         amount = int(input("Enter amout to deposit:"))
-        account.deposit(amount)
+        if account.check(amount):
+            account.deposit(amount)
     elif choice == 3:
         amount = int(input("Enter amout to withdraw:"))
-        account.withdraw(amount)
+        if account.check(amount):
+            account.withdraw(amount)
     elif choice == 4:
         acc_pin.change_pin(pin)
     elif choice == 5:

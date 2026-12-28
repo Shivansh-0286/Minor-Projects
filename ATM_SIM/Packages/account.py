@@ -4,6 +4,11 @@ user_balance = 2000
 
 def balance():
     print(f"Current Balance:{user_balance}")
+
+def check (amount):
+    if amount <= 0:
+        print("Enter a valid amount")
+    else : return True
     
 def deposit(amount):
     global user_balance
