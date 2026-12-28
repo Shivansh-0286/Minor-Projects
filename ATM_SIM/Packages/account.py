@@ -7,6 +7,7 @@ def balance():
     
 def deposit(amount):
     global user_balance
+    amount = float(amount)
     user_balance += amount
     print("Deposit successful.")
     balance()
@@ -14,6 +15,7 @@ def deposit(amount):
 
 def withdraw(amount):
     global user_balance
+    amount = float(amount)
     user_balance -= amount
     print("Withdrawl successful.")
     balance()
