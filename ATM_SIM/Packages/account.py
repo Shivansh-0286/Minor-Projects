@@ -16,7 +16,10 @@ def deposit(amount):
 def withdraw(amount):
     global user_balance
     amount = float(amount)
-    user_balance -= amount
-    print("Withdrawl successful.")
-    balance()
-    transactions.record_transaction("Withdrawal", amount, user_balance)
+    if amount > user_balance:
+        print("Insufficient bank balance")
+    else:
+        user_balance -= amount
+        print("Withdrawl successful.")
+        balance()
+        transactions.record_transaction("Withdrawal", amount, user_balance)
