@@ -25,16 +25,15 @@
     
 #     return amount    
 
-def check_input(var, input):
-    if var == "choice":
+def check_input(user_input, datatype):
         try:
-            choice = int(input)
+            value = datatype(user_input)
         except (ValueError, TypeError):
             print("Enter a valid input")
             return None
         
-        if choice <= 0 or choice > 6:
-            print("Enter a valid input")
-            return None
+        # if choice <= 0 or choice > 6:
+        #     print("Enter a valid input")
+        #     return None
     
-        return choice
+        return value

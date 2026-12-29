@@ -1,4 +1,5 @@
 from Packages import auth, account, acc_pin, transactions, checks
+from Packages.business_validation import val_choice
 
 print('======== ATM ========')
 
@@ -22,8 +23,7 @@ state = True
 while state:
     print()
  
-    choice = input("Enter choice:")
-    choice = checks.check_input("choice", choice)
+    choice = val_choice(checks.check_input(input("Enter a choice: "), int))
     
     if choice is not None:
         if choice == 1:
