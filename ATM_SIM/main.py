@@ -1,5 +1,5 @@
 from Packages import auth, account, acc_pin, transactions, checks
-from Packages.business_validation import val_choice
+from Packages.business_validation import val_choice, val_amount
 
 print('======== ATM ========')
 
@@ -26,17 +26,17 @@ while state:
     choice = val_choice(checks.check_input(input("Enter a choice: "), int))
     
     if choice is not None:
+
         if choice == 1:
             account.balance()
+        
         elif choice == 2:
-            amount = input("Enter amount to deposit:")
-            amount = checks.check_amount(amount)
+            amount = val_amount(checks.check_input(input("Enter amount to deposit:"), float))
             if amount is not None:
                 account.deposit(amount)
         
         elif choice == 3:
-            amount = input("Enter amount to withdraw:")
-            amount = checks.check_amount(amount)
+            amount = val_amount(checks.check_input(input("Enter amount to withdraw:"), float))
             if amount is not None:
                 account.withdraw(amount)
         
